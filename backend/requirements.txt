@@ -13,3 +13,4 @@ crewai
 requests
 robotframework>=7.0
 reportlab
+psycopg2-binary

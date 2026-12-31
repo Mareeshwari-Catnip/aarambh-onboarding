@@ -45,7 +45,17 @@ class AuthError(Exception):
 
 
 # ---------- database ----------
-def connect() -> sqlite3.Connection:
+try:
+    import psycopg2 as _pg2
+    _INTEGRITY_ERRORS = (sqlite3.IntegrityError, _pg2.IntegrityError)
+except ImportError:
+    _INTEGRITY_ERRORS = (sqlite3.IntegrityError,)
+
+
+def connect():
+    import db_pg
+    if db_pg.configured():
+        return db_pg.connect()
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
@@ -182,7 +192,7 @@ def signup(full_name: str, email: str, mobile: str, password: str, role: str = "
                  datetime.now(timezone.utc).isoformat()),
             )
             user_id = cur.lastrowid
-    except sqlite3.IntegrityError:
+    except _INTEGRITY_ERRORS:
         raise AuthError("An account with this email already exists.", 409)
     return {"id": user_id, "full_name": full_name, "email": email, "mobile": mob,
             "role": role, "onboarding_status": "registration_pending"}

@@ -12,3 +12,5 @@ venv/
 venv_old/
 venv*/
 .venv/
+
+*.bak

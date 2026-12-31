@@ -31,8 +31,8 @@ def main() -> None:
         sys.exit("Usage: python delete_candidate.py <candidate id> [--yes]")
     cid = int(args[0])
 
-    conn = sqlite3.connect(DB)
-    conn.row_factory = sqlite3.Row
+    import auth_core
+    conn = auth_core.connect()
     user = conn.execute("SELECT id, full_name, email, role, odoo_employee_id FROM users WHERE id = ?", (cid,)).fetchone()
     if not user:
         sys.exit(f"No user with id {cid}.")
