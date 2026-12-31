@@ -8,3 +8,7 @@ venv/
 *.zip
 *.rar
 *.7z
+
+venv_old/
+venv*/
+.venv/
