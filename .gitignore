@@ -1,0 +1,10 @@
+.env
+*.db
+uploads/
+data/
+__pycache__/
+venv/
+
+*.zip
+*.rar
+*.7z

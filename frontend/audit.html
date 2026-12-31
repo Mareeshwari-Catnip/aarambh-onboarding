@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audit log and reports · Aarambh HR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>#filters input[type=date]{width:auto;min-width:150px}#tbody td:nth-child(2){white-space:nowrap}#filters{margin-bottom:8px}</style>
+  
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand-row">
+        <span class="logo"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#0f1a0e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.4-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg></span>
+        <div><span class="brand-name">Aarambh</span><span class="brand-sub">HR workspace</span></div>
+      </div>
+      <nav class="nav" aria-label="Main">
+        <p class="nav-label">Menu</p>
+        <a href="hr.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg> Overview</a>
+        <a href="hr.html#pipeline"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Pipeline</a>
+        <a href="hr.html#candidates"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.4-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M17 5a3.5 3.5 0 0 1 0 6.5M18.5 14.8c1.8.7 3 2.5 3.4 5.2"/></svg> Candidates</a>
+        <a href="hr_tasks.html"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg> Onboarding tasks</a>
+      <a href="audit.html" class="active"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg> Audit log &amp; reports</a>
+      </nav>
+      <div class="side-card">
+        <b>Employee records</b>
+        Approved candidates become employees in Odoo.
+        <p style="margin:10px 0 0"><a class="btn ghost sm" href="http://localhost:8069" target="_blank" rel="noopener">Open Odoo ↗</a></p>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div><h1>Audit log &amp; reports</h1><div class="crumb">Every action is recorded. Filter any list, then export exactly what you see.</div></div>
+        <div class="top-actions"><div class="user-chip"><span class="avatar" id="avatar">H</span><div class="who"><b id="userName">HR</b><span>HR team</span></div><button type="button" class="signout" id="logoutBtn">Sign out</button></div></div>
+      </header>
+      <div class="card">
+        <div class="actions" id="tabs" style="gap:8px;margin-bottom:14px">
+          <button type="button" class="btn sm" data-tab="audit">Audit log</button>
+          <button type="button" class="btn ghost sm" data-tab="candidates">Candidates</button>
+          <button type="button" class="btn ghost sm" data-tab="tasks">Tasks</button>
+          <button type="button" class="btn ghost sm" data-tab="bot-runs">Task bot runs</button>
+        </div>
+        <form id="filters" class="table-tools" autocomplete="off"></form>
+        <div class="table-tools">
+          <div class="left"><small class="hint" id="count"></small></div>
+          <div class="left">
+            <button type="button" class="btn ghost sm" id="expCsv">Export CSV</button>
+            <button type="button" class="btn sm" id="expXlsx">Export Excel</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+        <div class="actions" id="pager" style="margin-top:12px;justify-content:space-between">
+          <button type="button" class="btn ghost sm" id="prev">Previous</button><small class="hint" id="pageInfo"></small><button type="button" class="btn ghost sm" id="next">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="notify.js"></script>
+  <script src="audit.js"></script>
+</body>
+</html>

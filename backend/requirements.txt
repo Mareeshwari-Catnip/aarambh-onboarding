@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+boto3>=1.39.0
+python-dotenv
+openpyxl
+langchain-aws
+langchain-core
+pymupdf
+pillow
+langgraph
+crewai
+
+requests
+robotframework>=7.0
+reportlab

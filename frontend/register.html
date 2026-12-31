@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aarambh – Candidate Onboarding | Catnip InfoTech Private Limited</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .candidate-summary { display: grid; gap: 1rem; margin: 1rem 0; }
+    .summary-section { border: 1px solid #2f3d2d; border-radius: 12px; padding: 1rem; }
+    .summary-section h3 { margin: 0 0 .75rem; }
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: .75rem 1rem; margin: 0; }
+    .summary-grid dt { font-size: .82rem; opacity: .72; }
+    .summary-grid dd { margin: .2rem 0 0; overflow-wrap: anywhere; font-weight: 600; }
+    #payload { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 1rem; }
+  </style>
+
+</head>
+<body>
+  <header class="reg-top">
+    <div class="in">
+      <a class="brand-row" href="dashboard.html">
+        <span class="logo"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#0f1a0e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.4-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg></span>
+        <div><span class="brand-name">Aarambh</span><span class="brand-sub">Catnip InfoTech Private Limited</span></div>
+      </a>
+      <div class="reg-user" id="userbar" hidden>
+        <a class="back-link" href="dashboard.html">← Back to dashboard</a>
+        <span id="userEmail" class="reg-email"></span>
+        <button type="button" class="signout" id="logoutBtn">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="reg-main">
+    <section class="reg-banner">
+      <div>
+        <div class="eyebrow">Step 2 of 7 · <span id="stepNo">Section 1 of 6</span></div>
+        <h1>Onboarding form</h1>
+        <p>Tell us a little about yourself. Fields marked <b>*</b> are mandatory.</p>
+      </div>
+    </section>
+    <div id="errorSummary" class="summary" role="alert" hidden></div>
+
+    <form id="regForm" novalidate>
+
+      <!-- 1. PERSONAL DETAILS -->
+      <section class="card">
+        <h2><i>1</i> Personal Details</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="firstName">First name <b class="req">*</b></label>
+            <input id="firstName" name="first_name" data-validate="name" required autocomplete="given-name">
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="middleName">Middle name</label>
+            <input id="middleName" name="middle_name" data-validate="name" autocomplete="additional-name">
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="lastName">Last name <b class="req">*</b></label>
+            <input id="lastName" name="last_name" data-validate="name" required autocomplete="family-name">
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="dob">Date of birth <b class="req">*</b></label>
+            <input id="dob" name="date_of_birth" type="date" data-validate="dob" required>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="gender">Gender <b class="req">*</b></label>
+            <select id="gender" required>
+              <option value="">Select</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+              <option>Prefer not to say</option>
+            </select>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="fatherName">Father's name <b class="req">*</b></label>
+            <input id="fatherName" data-validate="fullname" required>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="marital">Marital status <b class="req">*</b></label>
+            <select id="marital" required>
+              <option value="">Select</option>
+              <option>Single</option>
+              <option>Married</option>
+              <option>Divorced</option>
+              <option>Widowed</option>
+              <option>Prefer not to say</option>
+            </select>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="nationality">Nationality <b class="req">*</b></label>
+            <select id="nationality" required>
+              <option value="">Select</option>
+              <option selected>Indian</option>
+              <option>Other</option>
+            </select>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="jobPosition">Position applied for <b class="req">*</b></label>
+            <select id="jobPosition" required>
+              <option value="">Loading positions…</option>
+            </select>
+            <small class="note" id="jobDeptNote">Your department and reporting manager are assigned automatically.</small>
+            <small class="error"></small>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CONTACT INFORMATION -->
+      <section class="card">
+        <h2><i>2</i> Contact Information</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="email">Personal email <b class="req">*</b></label>
+            <input id="email" type="email" data-validate="email" required readonly autocomplete="email">
+            <small class="note">From your account. It cannot be changed here.</small>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="mobile">Mobile number <b class="req">*</b></label>
+            <input id="mobile" type="tel" data-validate="mobile" required placeholder="10-digit number" autocomplete="tel">
+            <small class="error"></small>
+          </div>
+        </div>
+
+        <h3 class="sub-title">Current address</h3>
+        <div class="grid">
+          <div class="field span2">
+            <label for="address">Address <b class="req">*</b></label>
+            <input id="address" data-validate="text" required autocomplete="street-address">
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="city">City <b class="req">*</b></label>
+            <input id="city" data-validate="text" required autocomplete="address-level2">
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="state">State / UT <b class="req">*</b></label>
+            <select id="state" class="states" required></select>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="pin">PIN code <b class="req">*</b></label>
+            <input id="pin" inputmode="numeric" maxlength="6" data-validate="pin" required autocomplete="postal-code">
+            <small class="error"></small>
+          </div>
+        </div>
+
+        <div class="field consent">
+          <label class="check" for="sameAddr">
+            <input id="sameAddr" type="checkbox" checked>
+            <span>Permanent address is the same as current address</span>
+          </label>
+        </div>
+        <div id="permBlock" class="sub-block" hidden>
+          <h3 class="sub-title">Permanent address</h3>
+          <div class="grid">
+            <div class="field span2">
+              <label for="permAddress">Address <b class="req">*</b></label>
+              <input id="permAddress" data-validate="text" required disabled>
+              <small class="error"></small>
+            </div>
+            <div class="field">
+              <label for="permCity">City <b class="req">*</b></label>
+              <input id="permCity" data-validate="text" required disabled>
+              <small class="error"></small>
+            </div>
+            <div class="field">
+              <label for="permState">State / UT <b class="req">*</b></label>
+              <select id="permState" class="states" required disabled></select>
+              <small class="error"></small>
+            </div>
+            <div class="field">
+              <label for="permPin">PIN code <b class="req">*</b></label>
+              <input id="permPin" inputmode="numeric" maxlength="6" data-validate="pin" required disabled>
+              <small class="error"></small>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-title">Emergency contact</h3>
+        <div class="grid">
+          <div class="field">
+            <label for="emName">Name <b class="req">*</b></label>
+            <input id="emName" data-validate="name" required>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="emRelation">Relationship <b class="req">*</b></label>
+            <select id="emRelation" required>
+              <option value="">Select</option>
+              <option>Parent</option>
+              <option>Spouse</option>
+              <option>Sibling</option>
+              <option>Friend</option>
+              <option>Other</option>
+            </select>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="emMobile">Mobile number <b class="req">*</b></label>
+            <input id="emMobile" type="tel" data-validate="emMobile" required placeholder="10-digit number">
+            <small class="error"></small>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. IDENTITY DETAILS -->
+      <section class="card">
+        <h2><i>3</i> Identity Details (Aadhaar and PAN)</h2>
+        <p class="hint">Enter the details exactly as printed on your cards. They are matched with the documents you upload in the next step.</p>
+        <div class="grid">
+          <div class="field">
+            <label for="aadhaar">Aadhaar number <b class="req">*</b></label>
+            <input id="aadhaar" class="mono" inputmode="numeric" maxlength="14" data-validate="aadhaar" required placeholder="XXXX XXXX XXXX" autocomplete="off">
+            <small class="error"></small>
+          </div>
+         <div class="field span2c">
+    <label for="aadhaarName">
+        Name as on Aadhaar <b class="req">*</b>
+    </label>
+    <input
+        id="aadhaarName"
+        name="aadhaar_name"
+        data-validate="fullname"
+        required
+        autocomplete="off"
+    >
+    <small class="error"></small>
+</div>
+          <div class="field">
+            <label for="pan">PAN number <b class="req">*</b></label>
+            <input id="pan" class="mono" maxlength="10" data-validate="pan" required placeholder="ABCPK1234F" autocomplete="off">
+            <small class="error"></small>
+          </div>
+        <div class="field span2c">
+    <label for="panName">Name as on PAN <b class="req">*</b></label>
+    <input
+        id="panName"
+        name="pan_name"
+        data-validate="fullname"
+        required
+        autocomplete="off"
+    >
+    <small class="error"></small>
+</div>
+          <div class="field">
+            <label for="uan">Existing UAN (if you have one)</label>
+            <input id="uan" class="mono" inputmode="numeric" maxlength="12" data-validate="uan" autocomplete="off">
+            <small class="note">12-digit Provident Fund number. Leave blank if you are a fresher.</small>
+            <small class="error"></small>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. BANK DETAILS -->
+     ```html
+<section class="card">
+  <h2><i>4</i> Bank Details (for salary)</h2>
+  <div class="grid">
+
+    <div class="field">
+      <label for="accHolder">Account holder name <b class="req">*</b></label>
+      <input id="accHolder" name="account_holder_name"
+             data-validate="fullname" required autocomplete="off">
+      <small class="error"></small>
+    </div>
+
+    <div class="field">
+      <label for="bankName">Bank name <b class="req">*</b></label>
+      <input id="bankName" name="bank_name"
+             data-validate="text" required autocomplete="off">
+      <small class="error"></small>
+    </div>
+
+    <div class="field">
+      <label for="branch">Branch name <b class="req">*</b></label>
+      <input id="branch" name="branch"
+             data-validate="text" required autocomplete="off">
+      <small class="error"></small>
+    </div>
+
+    <div class="field">
+      <label for="ifsc">IFSC code <b class="req">*</b></label>
+      <input id="ifsc" name="ifsc" class="mono"
+             maxlength="11" data-validate="ifsc" required
+             placeholder="ABCD0123456" autocomplete="off">
+      <small class="error"></small>
+    </div>
+
+    <div class="field">
+      <label for="accNo">Account number <b class="req">*</b></label>
+      <input id="accNo" name="account_number"
+             inputmode="numeric" maxlength="18"
+             data-validate="account" required autocomplete="off">
+      <small class="error"></small>
+    </div>
+
+    <div class="field">
+      <label for="accNoConfirm">Confirm account number <b class="req">*</b></label>
+      <input id="accNoConfirm" inputmode="numeric"
+             maxlength="18" data-validate="accountConfirm"
+             required autocomplete="off">
+      <small class="error"></small>
+    </div>
+
+  </div>
+</section>
+
+      <!-- 5. EDUCATIONAL QUALIFICATIONS -->
+      <section class="card">
+        <h2><i>5</i> Educational Qualifications</h2>
+        <p class="hint">Add at least one qualification. Details are later compared with your uploaded certificates.</p>
+        <div id="eduList"></div>
+        <button type="button" id="addEdu" class="btn ghost">+ Add another qualification</button>
+      </section>
+
+      <!-- 6. DPDP NOTICE AND CONSENT -->
+      <section class="card">
+        <h2><i>6</i> Privacy Notice and Consent (DPDP)</h2>
+        <div class="notice" tabindex="0" aria-label="Privacy notice">
+          <h3>Privacy Notice <small>(version 1.1)</small></h3>
+          <p><b>Catnip InfoTech Private Limited</b> collects and uses your personal data to onboard you as an employee.</p>
+
+          <h4>Personal data we collect</h4>
+          <ul>
+            <li>Personal details: name, date of birth, gender, father's name, marital status, nationality.</li>
+            <li>Contact details: personal email, mobile number, current and permanent address, emergency contact name, relationship and number.</li>
+            <li>Identity details: Aadhaar number and name as on Aadhaar, PAN and name as on PAN, and your UAN if you have one.</li>
+            <li>Bank details: account holder name, bank name, account number and IFSC code.</li>
+            <li>Education details: qualification, course, institution, year of passing, marks.</li>
+            <li>Documents you upload in the next step (for example Aadhaar, PAN and certificates).</li>
+          </ul>
+
+          <h4>Why we use it</h4>
+          <ul>
+            <li>To register you as a candidate and verify your identity, details and documents.</li>
+            <li>To read your uploaded documents with an automated AI service (AWS Bedrock) and compare them with the details you entered.</li>
+            <li>To create your employee record in the company's HR system (Odoo) and set up your department, role and joining details.</li>
+            <li>For payroll and statutory compliance, such as tax (PAN), provident fund (UAN) and salary payment to your bank account.</li>
+            <li>To create onboarding tasks and notify the HR and IT teams about pending activities.</li>
+          </ul>
+
+          <h4>Who can see it</h4>
+          <p>Authorised HR, payroll and IT staff involved in your onboarding, and the cloud AI service named above for document reading.</p>
+
+          <h4>How long we keep it</h4>
+          <p><span class="todo">We keep your personal data only for as long as it is needed for onboarding and employment. If you join the company, we keep it for the period of your employment and afterwards for as long as the law requires, for example for payroll, tax and provident fund records. If you do not complete onboarding or do not join, we delete your data within 6 months. You can also ask us to erase it earlier, unless the law requires us to keep it.</span></p>
+
+          <h4>Your rights</h4>
+          <ul>
+            <li>You can withdraw your consent at any time. Withdrawing is as easy as giving consent: write to <span class="todo">hronboarding@catnipit.com</span>.</li>
+            <li>You can ask to access, correct or erase your personal data, using the same contact.</li>
+            <li>For complaints, write to <span class="todo">careers@catnipit.com</span>. You may also complain to the Data Protection Board of India.</li>
+          </ul>
+        </div>
+
+        <div class="field consent">
+          <label class="check" for="consent">
+            <input id="consent" type="checkbox" data-validate="consent" required>
+            <span>I have read the privacy notice above and I consent to Catnip InfoTech Private Limited processing my personal data, including my Aadhaar, PAN and bank details, for the purposes listed in it. <b class="req">*</b></span>
+          </label>
+          <small class="error"></small>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button type="submit" id="submitRegistration" class="btn">Submit registration</button>
+        <button type="reset" class="btn ghost">Clear form</button>
+      </div>
+    </form>
+
+    <section id="result" class="card" hidden>
+      <h2>Onboarding details saved successfully</h2>
+      <p class="hint">Your onboarding details have been saved. You can return to this form later to review or update them. Sensitive identification and bank numbers are masked in this summary.</p>
+      <div id="candidateSummary" class="candidate-summary"></div>
+      <div class="actions">
+        <button type="button" class="btn ghost" id="jsonToggle">View JSON</button>
+        <button type="button" class="btn ghost" id="backBtn">Back to form</button>
+      </div>
+      <div class="actions go-docs">
+        <a class="btn" href="documents.html">Continue to upload documents →</a>
+        <a class="btn ghost" href="dashboard.html">Back to dashboard</a>
+      </div>
+      <pre id="payload" hidden></pre>
+    </section>
+  </main>
+
+  <script src="notify.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

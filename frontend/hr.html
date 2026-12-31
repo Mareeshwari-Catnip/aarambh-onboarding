@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HR dashboard – Aarambh | Catnip InfoTech Private Limited</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .validation-panel { margin-top: 22px; }
+    .validation-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .validation-summary { display:grid; grid-template-columns:repeat(4,minmax(120px,1fr)); gap:12px; margin:16px 0; }
+    .validation-stat { padding:14px; border:1px solid #2f3d2d; border-radius:12px; background:#232323; }
+    .validation-stat b { display:block; font-size:22px; }
+    .validation-stat span { color:#9aa39a; font-size:12px; }
+    .validation-doc { border:1px solid #2f3d2d; border-radius:12px; padding:14px; margin:12px 0; background:#232323; }
+    .validation-doc h3 { margin:0 0 10px; font-size:15px; }
+    .validation-table { width:100%; border-collapse:collapse; font-size:13px; }
+    .validation-table th,.validation-table td { padding:9px 8px; border-bottom:1px solid #2c2c2c; text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+    .validation-table th { color:#9aa39a; font-weight:700; }
+    .v-badge { display:inline-block; border-radius:999px; padding:4px 9px; font-size:11px; font-weight:800; text-transform:capitalize; white-space:nowrap; }
+    .v-matched { color:#7fe86c; background:#1f3a1c; }
+    .v-mismatched { color:#ff9a9a; background:#2d1b1b; }
+    .v-missing { color:#8a5b00; background:#2323233d5; }
+    .v-pending,.v-unknown { color:#53636c; background:#2c2c2c; }
+    .action-btn { border:0; border-radius:8px; padding:8px 11px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; background:#5fd64c; color:#0f1a0e; }
+    .action-btn:disabled { opacity:.55; cursor:wait; }
+    .report-note { color:#9aa39a; font-size:12px; line-height:1.5; }
+    .report-error { color:#a33333; background:#2323230f0; border-radius:8px; padding:10px 12px; }
+    .report-empty { color:#9aa39a; padding:14px 0; }
+    .bulk-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.candidate-select,
+#selectAllCandidates {
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+  accent-color: #5fd64c;
+}
+.bulk-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+
+.candidate-select,
+#selectAllCandidates {
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+}
+
+#validateSelectedBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+#validateSelectedBtn {
+  white-space: nowrap;
+}
+
+#validateSelectedBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bulk-result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #2f3d2d;
+  border-radius: 9px;
+  margin: 8px 0;
+}
+    @media(max-width:760px) { .validation-summary { grid-template-columns:repeat(2,minmax(110px,1fr)); } .validation-table { min-width:600px; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand-row">
+        <span class="logo"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#0f1a0e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.4-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg></span>
+        <div><span class="brand-name">Aarambh</span><span class="brand-sub">HR workspace</span></div>
+      </div>
+      <nav class="nav" aria-label="Main">
+        <p class="nav-label">Menu</p>
+        <a href="#overview" class="active"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg> Overview</a>
+        <a href="#pipeline"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Pipeline</a>
+        <a href="#candidates"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.4-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M17 5a3.5 3.5 0 0 1 0 6.5M18.5 14.8c1.8.7 3 2.5 3.4 5.2"/></svg> Candidates</a>
+        <a href="hr_tasks.html"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg> Onboarding tasks</a>
+        <a href="audit.html"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg> Audit log &amp; reports</a>
+      </nav>
+      <div class="side-card">
+        <b>Employee records</b>
+        Approved candidates become employees in Odoo.
+        <p style="margin:10px 0 0"><a class="btn ghos t sm" href="http://localhost:8069" target="_blank" rel="noopener">Open Odoo ↗</a></p>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar" id="overview">
+        <div><h1>HR overview</h1><div class="crumb" id="today">Catnip InfoTech Private Limited</div></div>
+        <div class="top-actions"><div class="user-chip"><span class="avatar" id="avatar">H</span><div class="who"><b id="userName">HR</b><span>HR team</span></div><button type="button" class="signout" id="logoutBtn">Sign out</button></div></div>
+      </header>
+
+      <div class="kpis">
+        <div class="kpi k1"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.4-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg></div><div><b id="kTotal">0</b><span>Total candidates</span></div></div>
+        <div class="kpi k2"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b id="kAwaiting">0</b><span>Awaiting details or review</span></div></div>
+        <div class="kpi k3"><div class="ico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><div><b id="kOnboarding">0</b><span>In onboarding</span></div></div>
+        <div class="kpi k4"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg></div><div><b id="kDone">0</b><span>Completed</span></div></div>
+      </div>
+
+      <div class="two-col">
+        <section class="card" id="pipeline"><h2>Onboarding pipeline</h2><div class="pipeline" id="pipeRows"></div></section>
+        <section class="card"><h2>Recent activity</h2><ul class="feed" id="feed"></ul></section>
+      </div>
+
+      <section class="card" id="candidates">
+        <h2>Candidates</h2>
+        <div class="banner" id="sampleBanner" hidden><span>ⓘ</span><span>Sample candidates are mixed in so you can preview the dashboard. They carry a SAMPLE tag and are not stored anywhere.</span></div>
+        
+<div class="table-tools">
+  <div class="left">
+    <input type="search" id="q" placeholder="Search name or email" aria-label="Search candidates">
+    <select id="statusFilter" aria-label="Filter by status">
+      <option value="">All statuses</option>
+    </select>
+  </div>
+<div class="bulk-actions">
+  <span id="selectedCount">0 candidates selected</span>
+
+  <button
+    id="validateSelectedBtn"
+    class="action-btn"
+    type="button"
+    disabled
+  >
+    Validate Selected
+  </button>
+</div>
+ 
+
+  <label class="switch">
+    <input type="checkbox" id="sampleToggle">
+    Show sample data
+  </label>
+</div>
+
+
+        <div class="table-wrap"><table>
+        <thead>
+  <tr>
+    <th>
+      <input
+        type="checkbox"
+        id="selectAllCandidates"
+        aria-label="Select all visible candidates"
+      >
+    </th>
+    <th>Candidate</th>
+    <th>Position</th>
+    <th>Status</th>
+    <th>Progress</th>
+    <th>Registered</th>
+    <th>Action</th>
+  </tr>
+</thead>
+<tbody id="rows"></tbody></table></div>
+      </section>
+
+      <section class="card validation-panel" id="validationPanel" hidden aria-live="polite">
+        <div class="validation-head"><div><h2 id="reportTitle">Document validation report</h2><p id="reportSubtitle" class="report-note">AI-assisted comparison of candidate-entered information and uploaded documents.</p></div><button type="button" class="btn ghost sm" id="closeReport">Close report</button></div>
+        <div id="reportContent"><p class="report-empty">Select a candidate and choose Validate documents.</p></div>
+        <p class="report-note">AI extraction is an assistance tool. HR must inspect original documents and resolve discrepancies before approval. This action does not create an employee in Odoo.</p>
+      </section>
+      <section class="card validation-panel" id="approvalPanel" hidden aria-live="polite"></section>
+    </div>
+  </div>
+  <script src="notify.js"></script>
+  <script src="hr_approval.js"></script>
+  <script src="hr_manual.js"></script>
+  <script src="hr.js?v=3"></script>
+</body>
+</html>

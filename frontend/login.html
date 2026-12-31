@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in – Aarambh | Catnip InfoTech Private Limited</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="login">
+  <div class="auth-split">
+
+    <aside class="auth-art">
+      <div class="brand-row">
+        <span class="logo"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#0f1a0e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.4-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg></span>
+        <div><span class="brand-name">Aarambh</span><span class="brand-sub">Catnip InfoTech Private Limited</span></div>
+      </div>
+
+      <div>
+        <h1>Welcome aboard. Your journey starts here.</h1>
+        <p class="lead">A simple, guided onboarding from your first sign-in to your first day at work.</p>
+        <ul class="journey-mini">
+          <li><span>1</span> Create your account</li>
+          <li><span>2</span> Share your details and documents</li>
+          <li><span>3</span> We verify everything for you</li>
+          <li><span>4</span> Your employee profile and tasks are ready</li>
+        </ul>
+      </div>
+
+      <div class="dpdp-badge">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        Your data is handled as per DPDP regulations
+      </div>
+    </aside>
+
+    <section class="auth-panel">
+      <div class="auth-box">
+        <h2 id="title">Sign in</h2>
+        <p class="sub" id="subtitle">Welcome back. Choose how you are signing in.</p>
+
+        <div class="seg" role="group" aria-label="Sign in as">
+          <button type="button" data-role="candidate" aria-pressed="true">Candidate</button>
+           <button type="button" data-role="hr" aria-pressed="false">HR</button>
+          <button type="button" data-role="it" aria-pressed="false">IT team</button>
+        </div>
+
+        <div id="alert" class="alert" role="alert" hidden></div>
+
+        <form id="authForm" novalidate>
+          <div class="field">
+            <label for="email">Email <b class="req">*</b></label>
+            <input id="email" type="email" autocomplete="username" data-validate="email" required placeholder="you@example.com">
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="password">Password <b class="req">*</b></label>
+            <div class="pw-wrap">
+              <input id="password" type="password" autocomplete="current-password" required placeholder="Your password">
+              <button type="button" class="pw-toggle" data-target="password">Show</button>
+            </div>
+            <small class="error"></small>
+          </div>
+          <button type="submit" class="btn full" id="submitBtn">Sign in as Candidate</button>
+        </form>
+
+        <p class="auth-foot" id="footCandidate">New candidate? <a href="signup.html">Create an account</a></p>
+        <p class="auth-foot" id="footHr" hidden>HR and IT team accounts are created by your administrator..</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>

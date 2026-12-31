@@ -1,0 +1,92 @@
+{
+  "_help": "Edit this file to change the onboarding tasks. 'common' tasks go to every new joiner. 'by_department' and 'by_job' add extra tasks when the name matches the Odoo department or job position (capitals do not matter). team is HR, IT or MANAGER. days is counted from the joining date (-2 = two days before). Keep each key unique and do not change a key once used. The examples below are only examples: change or delete them. Tasks already created are never changed; new tasks are added the next time onboarding is started for a person.",
+  "common": [
+    {
+      "key": "hr_docs",
+      "team": "HR",
+      "title": "Verify original documents",
+      "days": -2,
+      "text": "Check the original documents against the copies uploaded and the validation report."
+    },
+    {
+      "key": "hr_master",
+      "team": "HR",
+      "title": "Complete employee master data and payroll setup",
+      "days": -1,
+      "text": "Complete bank, tax and statutory details and add the employee to payroll."
+    },
+    {
+      "key": "hr_induction",
+      "team": "HR",
+      "title": "Conduct HR induction and policy briefing",
+      "days": 0,
+      "text": "Cover HR policies, leave, attendance, and the data privacy (DPDP) notice."
+    },
+    {
+      "key": "it_email",
+      "team": "IT",
+      "title": "Create company email ID",
+      "days": -3,
+      "text": "Create the company mailbox and share the credentials securely."
+    },
+    {
+      "key": "it_laptop",
+      "team": "IT",
+      "title": "Provision laptop and accessories",
+      "days": -2,
+      "text": "Prepare the laptop, charger and accessories; record the asset tag."
+    },
+    {
+      "key": "it_access",
+      "team": "IT",
+      "title": "Grant system and application access",
+      "days": -1,
+      "text": "Give access to the required systems, tools and shared drives for the role."
+    },
+    {
+      "key": "mgr_plan",
+      "team": "MANAGER",
+      "title": "Plan first-week work and assign an onboarding buddy",
+      "days": -1,
+      "text": "Prepare the first-week plan and name a buddy for the new joiner."
+    }
+  ],
+  "by_department": {
+    "Information Technology": [
+      {
+        "key": "it_dept_vpn",
+        "team": "IT",
+        "title": "Set up VPN and security awareness briefing",
+        "days": -1,
+        "text": "Issue VPN access and run the security awareness briefing for the IT team."
+      }
+    ],
+    "Human Resources": [
+      {
+        "key": "hr_dept_system",
+        "team": "IT",
+        "title": "Grant access to the HR and payroll system",
+        "days": -1,
+        "text": "Give the new joiner access to the HR records and payroll system."
+      }
+    ]
+  },
+  "by_job": {
+    "Software Developer": [
+      {
+        "key": "dev_tools",
+        "team": "IT",
+        "title": "Set up development tools and code repository access",
+        "days": -1,
+        "text": "Install the development tools and grant access to the code repository."
+      },
+      {
+        "key": "dev_starter",
+        "team": "MANAGER",
+        "title": "Assign a first starter task and a code reviewer",
+        "days": 1,
+        "text": "Pick a small first task and name a person to review the new developer's code."
+      }
+    ]
+  }
+}

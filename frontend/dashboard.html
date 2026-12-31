@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My onboarding – Aarambh | Catnip InfoTech Private Limited</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+
+    <aside class="sidebar">
+      <div class="brand-row">
+        <span class="logo"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#0f1a0e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.4-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg></span>
+        <div><span class="brand-name">Aarambh</span><span class="brand-sub">Catnip InfoTech</span></div>
+      </div>
+
+      <nav class="nav" aria-label="Main">
+        <p class="nav-label">Menu</p>
+        <a href="dashboard.html" class="active">
+          <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> My onboarding
+        </a>
+        <a href="register.html">
+          <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg> Onboarding form
+        </a>
+        <a href="documents.html">
+  <svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg> Upload documents
+</a>
+        <a href="tasks.html">
+          <svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg> My tasks
+        </a>
+        <a href="#privacy">
+          <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/></svg> Privacy and consent
+        </a>
+      </nav>
+
+      <div class="side-card">
+        <b>Need a hand?</b>
+        The HR team is happy to help with any question about your onboarding.
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div>
+          <h1>My onboarding</h1>
+          <div class="crumb">Catnip InfoTech Private Limited</div>
+        </div>
+        <div class="top-actions">
+          <div class="user-chip">
+            <span class="avatar" id="avatar">A</span>
+            <div class="who"><b id="userName">Candidate</b><span>Candidate</span></div>
+            <button type="button" class="signout" id="logoutBtn">Sign out</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div>
+          <div class="eyebrow" id="greet">Welcome</div>
+          <h2 id="heroTitle">Let's get you onboarded</h2>
+          <p id="heroText">Complete your registration so we can set up your employee profile.</p>
+          <p id="rejectNote" class="alert" hidden></p>
+       <div class="hero-actions">
+  <a class="btn light" id="ctaBtn" href="register.html">Continue registration →</a>
+  <a class="btn outline" id="ctaBtn2" href="documents.html">Upload documents</a>
+</div>
+        </div>
+        <div class="ring" aria-label="Onboarding progress">
+          <svg width="132" height="132" viewBox="0 0 132 132" fill="none" stroke-width="11" stroke-linecap="round">
+            <circle class="track" cx="66" cy="66" r="56"/>
+            <circle class="bar" id="ringBar" cx="66" cy="66" r="56" stroke-dasharray="351.86" stroke-dashoffset="351.86"/>
+          </svg>
+          <div class="pct"><span id="pct">0%</span><small>complete</small></div>
+        </div>
+      </section>
+
+      <div class="two-col">
+        <section class="card">
+          <h2>Your onboarding journey</h2>
+          <ol class="journey" id="journey"></ol>
+        </section>
+
+        <div>
+          <section class="card">
+            <h2>Keep these handy</h2>
+            <ul class="checklist">
+              <li><span class="tick">✓</span><div>Aadhaar card<small>Number and name exactly as printed</small></div></li>
+              <li><span class="tick">✓</span><div>PAN card<small>For tax and payroll records</small></div></li>
+              <li><span class="tick">✓</span><div>Bank account details<small>Account number and IFSC for salary</small></div></li>
+              <li><span class="tick">✓</span><div>Education certificates<small>10th, 12th and your highest degree</small></div></li>
+              <li><span class="tick">✓</span><div>Emergency contact<small>Name and mobile number</small></div></li>
+            </ul>
+          </section>
+
+          <section class="card" id="privacy">
+            <h2>Your data and your consent</h2>
+            <div class="callout">
+              <b>Handled as per DPDP regulations.</b> We collect only what onboarding needs, use it for the purposes listed in the privacy notice, and you can withdraw your consent at any time by contacting the HR team.
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="notify.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
